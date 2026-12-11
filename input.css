@@ -1,0 +1,251 @@
+@import "tailwindcss";
+
+/*
+  StudyFlow — Tailwind CSS v4 entry stylesheet
+  Palette and tokens are based on the StudyFlow Dashboard + All Tasks reference.
+
+  Google Fonts: Inter (body/UI) + Plus Jakarta Sans (headings/display)
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/*
+  Font, radius, and shadow tokens.
+  These create utilities such as font-sans, font-display,
+  rounded-card, rounded-panel, shadow-card, and shadow-panel.
+*/
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-card: 1rem;
+  --radius-panel: 1.25rem;
+  --radius-pill: 9999px;
+
+  --shadow-card: 0 2px 12px rgba(48, 44, 112, 0.06);
+  --shadow-panel: 0 10px 28px rgba(48, 44, 112, 0.09);
+}
+
+/*
+  StudyFlow design tokens.
+  Keep raw CSS variable names descriptive so they are easy to understand
+  even when you are not using Tailwind classes.
+*/
+:root {
+  /* App surfaces */
+  --page-background: #f5f4ff;
+  --sidebar-background: #ffffff;
+  --card-background: #ffffff;
+  --card-soft-background: #f8f7ff;
+  --surface-highlight: #f0edff;
+
+  /* Typography */
+  --text-primary: #151a3d;
+  --text-secondary: #48547d;
+  --text-muted: #7d87a8;
+  --text-subtle: #9ba3bd;
+
+  /* Main purple / lavender brand */
+  --brand-purple: #5636d5;
+  --brand-purple-hover: #4527bf;
+  --brand-purple-soft: #eeeaff;
+  --brand-purple-soft-strong: #e3ddff;
+  --brand-purple-border: #d9d0ff;
+
+  /* Lines and borders */
+  --border-color: #e7e8f4;
+  --border-color-soft: #eff0f8;
+  --border-color-strong: #d9dcef;
+
+  /* Semantic task states */
+  --success-color: #159966;
+  --success-background: #e2f7ed;
+  --warning-color: #e97825;
+  --warning-background: #fff0df;
+  --completed-color: #159966;
+  --completed-background: #e2f7ed;
+  --pending-color: #dc6d20;
+  --pending-background: #fff0df;
+
+  /* Subject/category tags */
+  --web-category-background: #eee8ff;
+  --web-category-text: #5632c4;
+  --dsa-category-background: #e2f7ed;
+  --dsa-category-text: #118253;
+  --dbms-category-background: #e4f0ff;
+  --dbms-category-text: #205db4;
+  --frontend-category-background: #f0eaff;
+  --frontend-category-text: #5835c2;
+
+  /* Small interface details */
+  --scrollbar-thumb: #c8c5e5;
+  --focus-ring: #8068ed;
+  --card-shadow: 0 2px 12px rgba(48, 44, 112, 0.06);
+  --panel-shadow: 0 10px 28px rgba(48, 44, 112, 0.09);
+}
+
+/*
+  Tailwind color utilities are generated from these mappings.
+  Example: bg-page, bg-card, text-ink, text-body, bg-brand,
+  border-line, text-success, bg-pending-soft, bg-web-bg, text-web-text.
+*/
+@theme inline {
+  --color-page: var(--page-background);
+  --color-sidebar: var(--sidebar-background);
+  --color-card: var(--card-background);
+  --color-card-soft: var(--card-soft-background);
+  --color-surface-highlight: var(--surface-highlight);
+
+  --color-ink: var(--text-primary);
+  --color-body: var(--text-secondary);
+  --color-muted: var(--text-muted);
+  --color-subtle: var(--text-subtle);
+
+  --color-brand: var(--brand-purple);
+  --color-brand-hover: var(--brand-purple-hover);
+  --color-brand-soft: var(--brand-purple-soft);
+  --color-brand-soft-strong: var(--brand-purple-soft-strong);
+  --color-brand-border: var(--brand-purple-border);
+
+  --color-line: var(--border-color);
+  --color-line-soft: var(--border-color-soft);
+  --color-line-strong: var(--border-color-strong);
+
+  --color-success: var(--success-color);
+  --color-success-soft: var(--success-background);
+  --color-warning: var(--warning-color);
+  --color-warning-soft: var(--warning-background);
+  --color-completed: var(--completed-color);
+  --color-completed-soft: var(--completed-background);
+  --color-pending: var(--pending-color);
+  --color-pending-soft: var(--pending-background);
+
+  --color-web-bg: var(--web-category-background);
+  --color-web-text: var(--web-category-text);
+  --color-dsa-bg: var(--dsa-category-background);
+  --color-dsa-text: var(--dsa-category-text);
+  --color-dbms-bg: var(--dbms-category-background);
+  --color-dbms-text: var(--dbms-category-text);
+  --color-frontend-bg: var(--frontend-category-background);
+  --color-frontend-text: var(--frontend-category-text);
+}
+
+/* Global defaults */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    margin: 0;
+    background-color: var(--page-background);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    color: var(--text-primary);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background: var(--brand-purple-soft-strong);
+    color: var(--text-primary);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Slim scrollbar that fits the soft lavender interface */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #aaa5d6;
+  background-clip: padding-box;
+}
+
+/* One restrained entrance animation; apply only where it adds value. */
+@keyframes studyflow-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: studyflow-fade-up 420ms ease-out both;
+  }
+}
+
+/* Respect visitors who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
